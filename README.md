@@ -14,7 +14,7 @@
     <img src="https://img.shields.io/badge/Auto--Updates-Signed-7c3aed?style=for-the-badge" alt="Signed Auto-Updates" />
   </p>
   <p>
-    <a href="https://github.com/cArlitXs/kiroshi-releases/releases/latest"><strong>⬇ Download Latest Stable Release (v3.0.0)</strong></a>
+    <a href="https://github.com/cArlitXs/kiroshi-releases/releases/latest"><strong>⬇ Download Latest Stable Release (v3.0.1)</strong></a>
     &nbsp;·&nbsp;
     <a href="#quick-start-walkthrough">Quick Start Walkthrough</a>
     &nbsp;·&nbsp;
@@ -150,7 +150,7 @@ Select one or more pending findings to either:
 Open **Settings** (gear icon in the header) to configure:
 
 - **Git Providers:** Select **GitHub**, **GitLab** (cloud or self-hosted URL), **Bitbucket**, **Azure DevOps**, or **Gitea / Forgejo** from the dropdown, test manual tokens, or let Kiroshi auto-detect system environment variables (`KIROSHI_GITHUB_TOKEN`, `KIROSHI_GITLAB_TOKEN`, etc.).
-- **System Tray & OS Auto-Start:** Minimize to tray on close and start minimized automatically on Windows, Linux, or macOS login.
+- **System Tray & OS Auto-Start:** Minimize to tray on close, watch the animated rotating tray icon while scans are active, and start minimized automatically on Windows, Linux, or macOS login.
 - **Push Notifications (`ntfy`):** Forward alerts to your phone via `ntfy.sh` or a self-hosted `ntfy` server.
 
 <p align="center">
