@@ -200,3 +200,13 @@ Any missing key automatically falls back to `en-US`, and the new language immedi
 - **Local-First Execution & Storage:** Scans run locally via the bundled Trivy engine; targets, results, and metrics are stored in your local SQLite database (`kiroshi.db`). All tokens are automatically masked in application logs.
 - **Verified Releases:** Every update package published to this repository is signed with `minisign` and verified before installation.
 - **Zero Token Needed for Updates:** Public releases and `latest.json` update manifests are served directly from `cArlitXs/kiroshi-releases`.
+
+---
+
+## License
+
+This software is licensed under the [PolyForm Noncommercial License 1.0.0](LICENSE) (`PolyForm-Noncommercial-1.0.0`).
+Commercial use requires a separate written agreement with the copyright holder.
+
+Required Notice: Copyright (c) 2026 Carlos Moisés Alvarez Linares (https://github.com/cArlitXs/kiroshi-releases)
+
