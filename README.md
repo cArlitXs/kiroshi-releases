@@ -14,7 +14,7 @@
     <img src="https://img.shields.io/badge/Auto--Updates-Signed-7c3aed?style=for-the-badge" alt="Signed Auto-Updates" />
   </p>
   <p>
-    <a href="https://github.com/cArlitXs/kiroshi-releases/releases/latest"><strong>⬇ Download Latest Stable Release (v3.0.1)</strong></a>
+    <a href="https://github.com/cArlitXs/kiroshi-releases/releases/latest"><strong>⬇ Download Latest Stable Release (v3.2.0)</strong></a>
     &nbsp;·&nbsp;
     <a href="#quick-start-walkthrough">Quick Start Walkthrough</a>
     &nbsp;·&nbsp;
@@ -27,7 +27,7 @@
 <br />
 
 <p align="center">
-  <img src="assets/overview.png" alt="Kiroshi v3.0 Global Overview — Multi-Provider Git, Sidebar Groups & Telemetry Strip" width="100%" />
+  <img src="assets/overview.png" alt="Kiroshi v3.3 Global Overview — Multi-Provider Git, Sidebar Groups & Telemetry Strip" width="100%" />
 </p>
 
 ---
@@ -36,14 +36,16 @@
 
 **Kiroshi** is a lightweight, local-first desktop security workbench (built with **Rust**, **Tauri v2**, **SQLite**, and **Angular 22**) that continuously watches your Git repositories and local project directories on independent schedules. Instead of manually running CLI scanners or discovering critical CVEs only after CI breaks, Kiroshi runs silently in your system tray, tracks every vulnerability's remediation lifecycle from detection to PR merge, and notifies you the moment new vulnerabilities, exposed secrets, or infrastructure misconfigurations appear.
 
-### Key Highlights (v3.0)
+### Key Highlights (v3.3)
 
 - **Multi-Provider Git Support:** Connect **GitHub**, **GitLab** (cloud & self-hosted), **Bitbucket**, **Azure DevOps**, and **Gitea / Forgejo** simultaneously—with live token verification, per-provider environment variable auto-detection (including live Windows Registry detection without restarting), private repo scanning, and repo import.
+- **Enterprise Caching Engine (Commit SHA + Local HTTP Mirror):** Resolves remote commit SHAs (`git ls-remote`) and clean local Git HEADs to skip redundant scans when neither the commit nor `trivy-db` changed, paired with an embedded local HTTP registry mirror (`registry-cache`) to eliminate `HTTP 429` storms on large Maven/npm/PyPI fleets.
 - **Unified Embedded SQLite Database (`kiroshi.db`):** All settings, targets, scan history, finding lifecycles, and synced issue/PR metadata live in a single WAL-mode SQLite database (with automatic zero-data-loss migration from legacy `kiroshi-state.json`).
 - **Remediation Metrics & Live Issue / PR Sync:** Measure real **Mean Time to Triage (MTTT)**, **Mean Time to Remediate (MTTR)**, **`completed` issue closure rates**, and **merged Pull / Merge Requests** targeting your exact monitored branch—globally, per group, and per repository (automatically excluding accepted/ignored findings).
-- **Target Groups, Pinning & Breadcrumbs:** Organize dozens of repos and branches into collapsed-by-default sidebar groups with hover previews, dedicated **Group Overview** dashboards, pinned targets, and clickable **Angular Router** breadcrumbs across every view.
+- **Target Groups, Pinning & Breadcrumbs:** Organize dozens of repos and branches into collapsed-by-default sidebar groups with hover previews, dedicated **Group Overview** dashboards, pinned targets, floating **Scan All**, spinning Kiroshi iris reticle while scanning, and clickable **Angular Router** breadcrumbs across every view.
 - **Complete 4-Stage Finding Workflow:** Manage **Active** findings, **Tracked in issues** (with native GitHub/GitLab/Gitea issue creation or external Jira/Linear links), **Ignored** (accepted risk with reason), and **Completed** (resolved & verified clean by Trivy, with linked issue + merged PR target-branch badge).
-- **All-in-One Installer (Trivy Bundled) & Signed 1-Click Updates:** Ships with a SHA-256-verified Trivy engine bundled out of the box, silent system tray & OS auto-start, and cryptographically signed in-app updates with zero token required.
+- **All-in-One Installer (Trivy v0.77.0 Bundled) & Signed 1-Click Updates:** Ships with a SHA-256-verified Trivy engine bundled out of the box, silent system tray & OS auto-start, daily rotating logs (30d), and cryptographically signed in-app updates with zero token required.
+- **Optional Self-Hosted Web / PWA + Admin Console (`/admin`):** Also available as a hardened Docker / AWS multi-user server with **AWS Cognito (OAuth2 PKCE + mandatory MFA TOTP)**, **AES-256-GCM** encrypted tokens, real-time WebSockets with offline resync, Web Push VAPID 24/7, and an **Admin Console** for org-wide metrics, user invitations, role management, and instant token revocation.
 
 ---
 
@@ -72,7 +74,7 @@ Open **Metrics** from the sidebar to see real SQLite-powered remediation analyti
 - **Time-Series & Breakdown:** Compare caught vs. resolved findings across `30d`, `90d`, or `All`, inspect the 4-stage lifecycle funnel, and click any repository row to drill down.
 
 <p align="center">
-  <img src="assets/metrics.png" alt="Kiroshi v3.0 Remediation Metrics Dashboard" width="100%" />
+  <img src="assets/metrics.png" alt="Kiroshi v3.3 Remediation Metrics Dashboard" width="100%" />
 </p>
 
 ---
@@ -147,7 +149,7 @@ Select one or more pending findings to either:
 
 ### 7. Multi-Provider Settings, System Tray & Signed Auto-Updates
 
-Open **Settings** (gear icon in the header) to configure:
+Open **Settings** from the unified account/settings menu in the top-right header to configure:
 
 - **Git Providers:** Select **GitHub**, **GitLab** (cloud or self-hosted URL), **Bitbucket**, **Azure DevOps**, or **Gitea / Forgejo** from the dropdown, test manual tokens, or let Kiroshi auto-detect system environment variables (`KIROSHI_GITHUB_TOKEN`, `KIROSHI_GITLAB_TOKEN`, etc.).
 - **System Tray & OS Auto-Start:** Minimize to tray on close, watch the animated rotating tray icon while scans are active, and start minimized automatically on Windows, Linux, or macOS login.
@@ -161,6 +163,19 @@ Whenever a new stable release is published, an **Update** button appears in the 
 
 <p align="center">
   <img src="assets/auto-update.png" alt="Signed One-Click Auto-Update Popover" width="100%" />
+</p>
+
+---
+
+### 8. Self-Hosted Admin Console (`/admin`) — Web / PWA Mode
+
+When deployed in multi-user **Web / PWA** mode (Docker / AWS), administrators get a dedicated **`/admin`** console for org-wide visibility:
+
+- **Global & Project-Group Metrics:** Track organization-wide exposure, MTTT, MTTR, and closure rates—or scope to custom admin project groups.
+- **User Invitations, Roles & Token Revocation:** Invite users directly via AWS Cognito (with mandatory MFA TOTP), manage Admin / Super-Admin roles, and revoke encrypted tokens in one click.
+
+<p align="center">
+  <img src="assets/admin-console.png" alt="Kiroshi v3.3 Admin Console (/admin)" width="100%" />
 </p>
 
 ---
@@ -198,6 +213,7 @@ Any missing key automatically falls back to `en-US`, and the new language immedi
 ## Security & Trust
 
 - **Local-First Execution & Storage:** Scans run locally via the bundled Trivy engine; targets, results, and metrics are stored in your local SQLite database (`kiroshi.db`). All tokens are automatically masked in application logs.
+- **Hardened Network & Security Posture:** Unified SSRF + DNS validation (blocking private/loopback/metadata IPs and HTTP redirects), strict Git branch validation, DOMPurify Markdown sanitization, and zero unauthenticated data exposure in server mode.
 - **Verified Releases:** Every update package published to this repository is signed with `minisign` and verified before installation.
 - **Zero Token Needed for Updates:** Public releases and `latest.json` update manifests are served directly from `cArlitXs/kiroshi-releases`.
 
