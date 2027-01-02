@@ -14,7 +14,7 @@
     <img src="https://img.shields.io/badge/Auto--Updates-Signed-7c3aed?style=for-the-badge" alt="Signed Auto-Updates" />
   </p>
   <p>
-    <a href="https://github.com/cArlitXs/kiroshi-releases/releases/latest"><strong>⬇ Download Latest Stable Release (v3.3.0)</strong></a>
+    <a href="https://github.com/cArlitXs/kiroshi-releases/releases/latest"><strong>⬇ Download Latest Stable Release (v3.3.1)</strong></a>
     &nbsp;·&nbsp;
     <a href="#quick-start-walkthrough">Quick Start Walkthrough</a>
     &nbsp;·&nbsp;
